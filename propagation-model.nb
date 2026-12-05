@@ -1,0 +1,288 @@
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[         0,          0]
+NotebookDataLength[     10882,        287]
+NotebookOptionsPosition[      9293,        248]
+NotebookOutlinePosition[      9687,        264]
+CellTagsIndexPosition[      9644,        261]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", "Constants", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"c", "=", " ", "299792458"}], "\[IndentingNewLine]"}]}]], "Input",
+ CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
+  4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
+  4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
+  4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
+  4.005475115388433*^9}},ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-\
+f3ad7dd85b7f"],
+
+Cell[CellGroupData[{
+
+Cell["The Path Loss formulas:", "Subsection",
+ CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
+  4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
+  4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
+  4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
+  4.005475093719269*^9}, {4.005475128893681*^9, 
+  4.005475130648284*^9}},ExpressionUUID->"60250b0c-b02b-431d-8e38-\
+c239eb2026fa"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Free", " ", "space", " ", "path", " ", "loss"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"freeSpaceLoss", "[", 
+     RowBox[{"f_", ",", "d_"}], "]"}], ":=", 
+    RowBox[{"Module", "[", "\[IndentingNewLine]", " ", 
+     RowBox[{
+      RowBox[{"{", "n", "}"}], ",", "\[IndentingNewLine]", "  ", 
+      RowBox[{
+       RowBox[{"n", " ", "=", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{"4", " ", "Pi", " ", "d", " ", "f"}], ")"}], "/", "c"}]}], ";",
+        "\[IndentingNewLine]", 
+       RowBox[{"20", 
+        RowBox[{"Log", "[", 
+         RowBox[{"10", ",", " ", "n"}], "]"}]}]}]}], "\[IndentingNewLine]", 
+     "]"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Atmospheric", " ", "absorption"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"atmosphericLoss", "[", 
+      RowBox[{
+      "f_", ",", "d_", ",", "temp_", ",", "pressure_", ",", "humidity_"}], 
+      "]"}], ":=", "\[IndentingNewLine]", 
+     RowBox[{"4.34294482", " ", "*", " ", 
+      RowBox[{"absorptionCoefficient", "[", 
+       RowBox[{
+       "f", ",", " ", "temp", ",", " ", "pressure", ",", " ", "humidity"}], 
+       "]"}], " ", "*", " ", "d"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Total", " ", "path", " ", "loss"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"totalPathLoss", "[", 
+     RowBox[{
+     "f_", ",", "d_", ",", "temp_", ",", "pressure_", ",", "humidity_"}], 
+     "]"}], ":=", " ", "\[IndentingNewLine]", "\t", 
+    RowBox[{
+     RowBox[{"freeSpaceLoss", "[", 
+      RowBox[{"f", ",", " ", "d"}], "]"}], " ", "+", " ", 
+     RowBox[{"atmosphericLoss", "[", 
+      RowBox[{
+      "f", ",", "d", ",", " ", "temp", ",", " ", "pressure", ",", " ", 
+       "humidity"}], "]"}]}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
+  4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
+  4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
+  4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
+  4.005475063752932*^9}},ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-\
+7e767fc3c5e7"],
+
+Cell[BoxData["299792458"], "Output",
+ GeneratedCell->False,
+ CellAutoOverwrite->False,
+ CellChangeTimes->{4.005474215062872*^9, 
+  4.005474990785276*^9},ExpressionUUID->"469f2943-0f26-4fa0-a866-\
+c1b2f3d9c0cd"]
+}, Open  ]]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Now we need to get the absorption coefficient k, so we need to implement eq . \
+(2) - (9)\
+\>", "Subsection",
+ CellChangeTimes->{{4.00547500345538*^9, 
+  4.005475021966042*^9}},ExpressionUUID->"dbd07173-4830-4478-abf1-\
+307f1a6c3bbf"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Equation", " ", "6"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"resonanceFrequency", "[", 
+     RowBox[{"line_", ",", "p_"}], "]"}], ":=", "\[IndentingNewLine]", 
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"Equation", " ", "7"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"lorentzWidth", "[", 
+      RowBox[{"line_", ",", "p_", ",", "T_", ",", "q_"}], "]"}], ":=", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{"Equation", " ", "8"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"lineShapeF", "[", 
+       RowBox[{"f_", ",", "fc_", ",", "alpha_"}], "]"}], ":=", "..."}]}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "9"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lineShapeG", "[", 
+     RowBox[{"f_", ",", "fc_", ",", "alpha_", ",", "T_"}], "]"}], ":=", 
+    "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "5"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"absorptionCrossSection", "[", 
+     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+     "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Equations", " ", "3"}], "\[Dash]", "4"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"individualAbsorption", "[", 
+     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+     "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "2"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"absorptionCoefficient", "[", 
+     RowBox[{
+     "f_", ",", "lines_", ",", "T_", ",", "p_", ",", "gasMixingRatios_"}], 
+     "]"}], ":=", 
+    RowBox[{"Total", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"individualAbsorption", "[", 
+        RowBox[{"f", ",", "#", ",", "T", ",", "p", ",", "..."}], "]"}], "&"}],
+       "/@", "lines"}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0054747161149683`*^9, 4.005474792133559*^9}, {
+  4.00547502451169*^9, 
+  4.005475026157275*^9}},ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-\
+cb16786a9c3a"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Import", " ", "the", " ", "HITRAN", " ", "file"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"file", "=", 
+     RowBox[{"FileNameJoin", "[", 
+      RowBox[{"{", 
+       RowBox[{
+        RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"\<data\>\"", 
+        ",", "\"\<line-by-line.par\>\""}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lines", "=", 
+     RowBox[{"Import", "[", 
+      RowBox[{"file", ",", "\"\<Lines\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{"Tally", "[", 
+    RowBox[{"StringLength", "/@", "lines"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.00547810999305*^9, 4.005478134284439*^9}, {
+  4.005478285512128*^9, 4.005478319255541*^9}},
+ CellLabel->"In[21]:=",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "NotebookDirectory", "nosv", 
+   "\"The notebook \\!\\(\\*TemplateBox[Association[RuleDelayed[\\\"obj\\\", \
+NotebookObject[\\\"230a7ad8-6a58-4581-9764-c77ab8d69668\\\", \
+\\\"cb24849c-d424-41ae-99df-5584f7ffc5f6\\\"]], Rule[\\\"label\\\", \
+\\\"\\\\\\\"path_loss.nb\\\\\\\"\\\"]], \
+\\\"NotebookObjectUUIDsUnsaved\\\"]\\) is not saved.\"", 2, 21, 10, 
+   25919656393542112659, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.005478320148631*^9},
+ CellLabel->
+  "During evaluation of \
+In[21]:=",ExpressionUUID->"e2995583-f2fd-4377-b107-44d6c26fe664"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Import", "chtype", 
+   "\"First argument \\!\\(\\*RowBox[{\\\"FileNameJoin\\\", \\\"[\\\", \
+RowBox[{\\\"{\\\", RowBox[{\\\"$Failed\\\", \\\",\\\", \\\"\\\\\\\"data\\\\\\\
+\"\\\", \\\",\\\", \\\"\\\\\\\"line-by-line.par\\\\\\\"\\\"}], \\\"}\\\"}], \
+\\\"]\\\"}]\\) is not a valid file, directory or URL specification.\"", 2, 22,
+    11, 25919656393542112659, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.005478320174102*^9},
+ CellLabel->
+  "During evaluation of \
+In[21]:=",ExpressionUUID->"064a8fbd-c511-4c5b-b072-ee9dfba86b69"],
+
+Cell[BoxData[
+ TemplateBox[{
+  "Tally", "listrp", 
+   "\"List, SparseArray object or structured array expected at position \
+\\!\\(\\*RowBox[{\\\"1\\\"}]\\) in \\!\\(\\*RowBox[{\\\"Tally\\\", \\\"[\\\", \
+\\\"$Failed\\\", \\\"]\\\"}]\\).\"", 2, 23, 12, 25919656393542112659, "Local"},
+  "MessageTemplate",
+  BaseStyle->"MSG"]], "Message",
+ CellChangeTimes->{4.0054783201871653`*^9},
+ CellLabel->
+  "During evaluation of \
+In[21]:=",ExpressionUUID->"ac94876e-3687-426b-bfeb-b3c8e8334889"],
+
+Cell[BoxData[
+ RowBox[{"Tally", "[", "$Failed", "]"}]], "Output",
+ CellChangeTimes->{4.00547832019621*^9},
+ CellLabel->"Out[23]=",ExpressionUUID->"8515a59d-e5b3-4345-b11d-5943c5466de2"]
+}, Open  ]]
+}, Open  ]]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{12, Automatic}, {Automatic, -4}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"230a7ad8-6a58-4581-9764-c77ab8d69668"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[400, 13, 542, 10, 70, "Input",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
+Cell[CellGroupData[{
+Cell[967, 27, 463, 7, 53, "Subsection",ExpressionUUID->"60250b0c-b02b-431d-8e38-c239eb2026fa"],
+Cell[CellGroupData[{
+Cell[1455, 38, 2273, 55, 294, "Input",ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-7e767fc3c5e7"],
+Cell[3731, 95, 210, 5, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
+}, Open  ]]
+}, Open  ]],
+Cell[CellGroupData[{
+Cell[3990, 106, 244, 6, 53, "Subsection",ExpressionUUID->"dbd07173-4830-4478-abf1-307f1a6c3bbf"],
+Cell[4237, 114, 2241, 56, 356, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"],
+Cell[CellGroupData[{
+Cell[6503, 174, 858, 21, 90, "Input",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
+Cell[7364, 197, 619, 14, 37, "Message",ExpressionUUID->"e2995583-f2fd-4377-b107-44d6c26fe664"],
+Cell[7986, 213, 601, 13, 26, "Message",ExpressionUUID->"064a8fbd-c511-4c5b-b072-ee9dfba86b69"],
+Cell[8590, 228, 487, 11, 26, "Message",ExpressionUUID->"ac94876e-3687-426b-bfeb-b3c8e8334889"],
+Cell[9080, 241, 185, 3, 33, "Output",ExpressionUUID->"8515a59d-e5b3-4345-b11d-5943c5466de2"]
+}, Open  ]]
+}, Open  ]]
+}
+]
+*)
+
