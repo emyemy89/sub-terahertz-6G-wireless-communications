@@ -1,0 +1,180 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Wolfram 15.0' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       154,          7]
+NotebookDataLength[      6217,        170]
+NotebookOptionsPosition[      5645,        152]
+NotebookOutlinePosition[      6039,        168]
+CellTagsIndexPosition[      5996,        165]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"c", "=", " ", "299792458"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Free", " ", "space", " ", "path", " ", "loss"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{"freeSpaceLoss", "[", 
+    RowBox[{"f_", ",", "d_"}], "]"}], ":=", 
+   RowBox[{"Module", "[", "\[IndentingNewLine]", " ", 
+    RowBox[{
+     RowBox[{"{", "n", "}"}], ",", "\[IndentingNewLine]", "  ", 
+     RowBox[{
+      RowBox[{"n", " ", "=", 
+       RowBox[{
+        RowBox[{"(", 
+         RowBox[{"4", " ", "Pi", " ", "d", " ", "f"}], ")"}], "/", "c"}]}], ";",
+       "\[IndentingNewLine]", 
+      RowBox[{"20", 
+       RowBox[{"Log", "[", 
+        RowBox[{"10", ",", " ", "n"}], "]"}]}]}]}], "\[IndentingNewLine]", 
+    "]"}]}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Atmospheric", " ", "absorption"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{
+   RowBox[{
+    RowBox[{"atmosphericLoss", "[", 
+     RowBox[{
+     "f_", ",", "d_", ",", "temp_", ",", "pressure_", ",", "humidity_"}], 
+     "]"}], ":=", "\[IndentingNewLine]", 
+    RowBox[{"4.34294482", " ", "*", " ", 
+     RowBox[{"absorptionCoefficient", "[", 
+      RowBox[{
+      "f", ",", " ", "temp", ",", " ", "pressure", ",", " ", "humidity"}], 
+      "]"}], " ", "*", " ", "d"}]}], ";"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Total", " ", "path", " ", "loss"}], "*)"}]}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"totalPathLoss", "[", 
+   RowBox[{
+   "f_", ",", "d_", ",", "temp_", ",", "pressure_", ",", "humidity_"}], "]"}],
+   ":=", " ", "\[IndentingNewLine]", "\t", 
+  RowBox[{
+   RowBox[{"freeSpaceLoss", "[", 
+    RowBox[{"f", ",", " ", "d"}], "]"}], " ", "+", " ", 
+   RowBox[{"atmosphericLoss", "[", 
+    RowBox[{
+    "f", ",", "d", ",", " ", "temp", ",", " ", "pressure", ",", " ", 
+     "humidity"}], "]"}]}]}]}], "Input",
+ CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
+  4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
+  4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
+  4.00547403222698*^9, 4.0054742016799*^9}},
+ CellLabel->"In[15]:=",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
+
+Cell[BoxData["299792458"], "Output",
+ CellChangeTimes->{4.005474215062872*^9},
+ CellLabel->"Out[15]=",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+    "Now", " ", "we", " ", "need", " ", "to", " ", "get", " ", "the", " ", 
+     "absorption", " ", "coefficient", " ", "k"}], ",", " ", 
+    RowBox[{
+     RowBox[{"so", " ", "we", " ", "need", " ", "to", " ", "implement", " ", 
+      RowBox[{"eq", ".", " ", 
+       RowBox[{"(", "2", ")"}]}]}], "-", 
+     RowBox[{"(", "9", ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+  "\[IndentingNewLine]", 
+  RowBox[{"(*", 
+   RowBox[{"Equation", " ", "6"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{"resonanceFrequency", "[", 
+     RowBox[{"line_", ",", "p_"}], "]"}], ":=", "\[IndentingNewLine]", 
+    "\[IndentingNewLine]", "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"Equation", " ", "7"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"lorentzWidth", "[", 
+      RowBox[{"line_", ",", "p_", ",", "T_", ",", "q_"}], "]"}], ":=", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"(*", 
+      RowBox[{"Equation", " ", "8"}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"lineShapeF", "[", 
+       RowBox[{"f_", ",", "fc_", ",", "alpha_"}], "]"}], ":=", "..."}]}]}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "9"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lineShapeG", "[", 
+     RowBox[{"f_", ",", "fc_", ",", "alpha_", ",", "T_"}], "]"}], ":=", 
+    "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "5"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"absorptionCrossSection", "[", 
+     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+     "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Equations", " ", "3"}], "\[Dash]", "4"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"individualAbsorption", "[", 
+     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+     "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "2"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"absorptionCoefficient", "[", 
+     RowBox[{
+     "f_", ",", "lines_", ",", "T_", ",", "p_", ",", "gasMixingRatios_"}], 
+     "]"}], ":=", 
+    RowBox[{"Total", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"individualAbsorption", "[", 
+        RowBox[{"f", ",", "#", ",", "T", ",", "p", ",", "..."}], "]"}], "&"}],
+       "/@", "lines"}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.0054747161149683`*^9, 
+  4.005474792133559*^9}},ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-\
+cb16786a9c3a"]
+},
+WindowSize->{Full, Full},
+WindowMargins->{{12, Automatic}, {Automatic, -4}},
+FrontEndVersion->"15.0 for Mac OS X ARM (64-bit) (July 2, 2026)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"230a7ad8-6a58-4581-9764-c77ab8d69668"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[576, 22, 2261, 55, 315, "Input",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
+Cell[2840, 79, 157, 2, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
+}, Open  ]],
+Cell[3012, 84, 2629, 66, 397, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"]
+}
+]
+*)
+
+(* End of internal cache information *)
+
