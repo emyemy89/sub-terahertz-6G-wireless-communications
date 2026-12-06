@@ -3,25 +3,106 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[         0,          0]
-NotebookDataLength[    103974,       2146]
-NotebookOptionsPosition[    101635,       2096]
-NotebookOutlinePosition[    102029,       2112]
-CellTagsIndexPosition[    101986,       2109]
+NotebookDataLength[    110930,       2321]
+NotebookOptionsPosition[    108227,       2264]
+NotebookOutlinePosition[    108621,       2280]
+CellTagsIndexPosition[    108578,       2277]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
 Notebook[{
+
+Cell[CellGroupData[{
 Cell[BoxData[
  RowBox[{
-  RowBox[{"(*", "Constants", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", "CONSTANTS", "*)"}], "\[IndentingNewLine]", 
+  RowBox[{"(*", "Physical", "*)"}], "\[IndentingNewLine]", 
   RowBox[{
-   RowBox[{"c", "=", " ", "299792458"}], "\[IndentingNewLine]"}]}]], "Input",
+   RowBox[{"c", "=", " ", "299792458"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"h", "=", 
+     RowBox[{"6.62607015", "*", 
+      RowBox[{"10", "^", 
+       RowBox[{"-", "34"}]}]}]}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"Plank", " ", "constant"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"kB", "=", 
+     RowBox[{"1.380649", "*", 
+      RowBox[{"10", "^", 
+       RowBox[{"-", "23"}]}]}]}], ";"}], "    ", 
+   RowBox[{"(*", 
+    RowBox[{"Boltzmann", " ", "constant"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"NA", "=", 
+     RowBox[{"6.02214076", "*", 
+      RowBox[{"10", "^", "23"}]}]}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{"Avogadro", " ", "number"}], "*)"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", "Referenece", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"p0", "=", "101325"}], ";"}], " ", 
+   RowBox[{"(*", 
+    RowBox[{"1", " ", "std", " ", "atmoshpere", " ", "in", " ", "Pa"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Tref", " ", "=", "296"}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"T0deg", " ", "=", " ", "273.15"}], ";"}], " ", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", "Environmental", "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"p", " ", "=", " ", "101325"}], ";"}], "  ", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"HITRAN", " ", "assumes", " ", "p"}], "=", "p0"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"pAtm", " ", "=", 
+     RowBox[{"p", "/", "p0"}]}], ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"Tsys", " ", "=", " ", "296"}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Gas", " ", "mixing", " ", "ratios"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"gasMixingRatios", "=", 
+     RowBox[{"<|", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"1", "->", "0.01"}], ",", 
+       RowBox[{"(*", 
+        RowBox[{
+         RowBox[{"H2O", ":", 
+          RowBox[{"1", "%"}]}], ",", " ", 
+         RowBox[{
+         "this", " ", "is", " ", "however", " ", "a", " ", "assumtion", " ", 
+          "could", " ", "be", " ", 
+          RowBox[{"{", 
+           RowBox[{"1", "-", "4"}], "}"}]}]}], "*)"}], "\[IndentingNewLine]", 
+       
+       RowBox[{"7", "->", "0.2095"}]}], "  ", 
+      RowBox[{"(*", 
+       RowBox[{"O2", ":", 
+        RowBox[{"20.946", "%"}]}], "*)"}], "\[IndentingNewLine]", "|>"}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]"}]}]], "Input",
  CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
   4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
   4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
   4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
-  4.005475115388433*^9}},ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-\
+  4.005475115388433*^9}, {4.0055444014127483`*^9, 4.0055444152741137`*^9}, {
+  4.005544792151276*^9, 4.005544836023859*^9}, {4.005544901907303*^9, 
+  4.005545004387882*^9}, {4.0055452145854397`*^9, 4.005545291207054*^9}, {
+  4.005545355819241*^9, 4.005545365282893*^9}, {4.00554640377638*^9, 
+  4.005546460609056*^9}, {4.005546780544365*^9, 4.005546796138486*^9}, {
+  4.005547265952142*^9, 4.00554727275664*^9}, {4.0055473328163757`*^9, 
+  4.005547385163169*^9}},ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-\
 f3ad7dd85b7f"],
+
+Cell[BoxData["299792458"], "Output",
+ CellChangeTimes->{4.0055464630654*^9, 4.005546799684267*^9, 
+  4.005547349157297*^9},
+ CellLabel->"Out[94]=",ExpressionUUID->"a5be5d4d-cd9f-47a6-a440-4dcf28250681"]
+}, Open  ]],
 
 Cell[CellGroupData[{
 
@@ -91,7 +172,8 @@ Cell[BoxData[
   4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
   4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
   4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
-  4.005475063752932*^9}},ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-\
+  4.005475063752932*^9}, {4.005544408746683*^9, 
+  4.005544410174082*^9}},ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-\
 7e767fc3c5e7"],
 
 Cell[BoxData["299792458"], "Output",
@@ -105,72 +187,17 @@ c1b2f3d9c0cd"]
 
 Cell[CellGroupData[{
 
-Cell["\<\
-Now we need to get the absorption coefficient k, so we need to implement eq . \
-(2) - (9)\
-\>", "Subsection",
- CellChangeTimes->{{4.00547500345538*^9, 
-  4.005475021966042*^9}},ExpressionUUID->"dbd07173-4830-4478-abf1-\
+Cell["", "Section",
+ CellChangeTimes->{{4.00547500345538*^9, 4.005475021966042*^9}, {
+  4.005544105420946*^9, 
+  4.005544107304682*^9}},ExpressionUUID->"dbd07173-4830-4478-abf1-\
 307f1a6c3bbf"],
 
-Cell[BoxData[
- RowBox[{
-  RowBox[{"(*", 
-   RowBox[{"Equation", " ", "6"}], "*)"}], "\[IndentingNewLine]", 
-  RowBox[{
-   RowBox[{
-    RowBox[{"resonanceFrequency", "[", 
-     RowBox[{"line_", ",", "p_"}], "]"}], ":=", "\[IndentingNewLine]", 
-    "\[IndentingNewLine]", "\[IndentingNewLine]", 
-    RowBox[{"(*", 
-     RowBox[{"Equation", " ", "7"}], "*)"}], "\[IndentingNewLine]", 
-    RowBox[{
-     RowBox[{"lorentzWidth", "[", 
-      RowBox[{"line_", ",", "p_", ",", "T_", ",", "q_"}], "]"}], ":=", 
-     "\[IndentingNewLine]", "\[IndentingNewLine]", 
-     RowBox[{"(*", 
-      RowBox[{"Equation", " ", "8"}], "*)"}], "\[IndentingNewLine]", 
-     RowBox[{
-      RowBox[{"lineShapeF", "[", 
-       RowBox[{"f_", ",", "fc_", ",", "alpha_"}], "]"}], ":=", "..."}]}]}], 
-   "\[IndentingNewLine]", 
-   RowBox[{"(*", 
-    RowBox[{"Equation", " ", "9"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{
-    RowBox[{"lineShapeG", "[", 
-     RowBox[{"f_", ",", "fc_", ",", "alpha_", ",", "T_"}], "]"}], ":=", 
-    "..."}], "\[IndentingNewLine]", 
-   RowBox[{"(*", 
-    RowBox[{"Equation", " ", "5"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{
-    RowBox[{"absorptionCrossSection", "[", 
-     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
-     "..."}], "\[IndentingNewLine]", 
-   RowBox[{"(*", 
-    RowBox[{
-     RowBox[{"Equations", " ", "3"}], "\[Dash]", "4"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{
-    RowBox[{"individualAbsorption", "[", 
-     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
-     "..."}], "\[IndentingNewLine]", 
-   RowBox[{"(*", 
-    RowBox[{"Equation", " ", "2"}], "*)"}], "\[IndentingNewLine]", 
-   RowBox[{
-    RowBox[{"absorptionCoefficient", "[", 
-     RowBox[{
-     "f_", ",", "lines_", ",", "T_", ",", "p_", ",", "gasMixingRatios_"}], 
-     "]"}], ":=", 
-    RowBox[{"Total", "[", 
-     RowBox[{
-      RowBox[{
-       RowBox[{"individualAbsorption", "[", 
-        RowBox[{"f", ",", "#", ",", "T", ",", "p", ",", "..."}], "]"}], "&"}],
-       "/@", "lines"}], "]"}]}]}]}]], "Input",
+Cell[BoxData[""], "Input",
  CellChangeTimes->{{4.0054747161149683`*^9, 4.005474792133559*^9}, {
-  4.00547502451169*^9, 
-  4.005475026157275*^9}},ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-\
-cb16786a9c3a"]
-}, Open  ]],
+   4.00547502451169*^9, 4.005475026157275*^9}, 
+   4.005544097963655*^9},ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-\
+cb16786a9c3a"],
 
 Cell[CellGroupData[{
 
@@ -1668,8 +1695,8 @@ Cell[BoxData[
   RowBox[{"(*", 
    RowBox[{
     RowBox[{
-     RowBox[{"Let", "'"}], "s", " ", "use", " ", "frequency", " ", "in", " ", 
-     "GHz", " ", "instead", " ", "of", " ", "wavenumber"}], ",", " ", 
+     RowBox[{"Let", "'"}], "s", " ", "get", " ", "the", " ", "frequency", " ",
+      "in", " ", "GHz", " ", "from", " ", "wavenumber"}], ",", " ", 
     RowBox[{
      RowBox[{"we", " ", "use", " ", "f"}], " ", "=", " ", 
      RowBox[{"c", " ", "x", " ", "n"}]}]}], " ", "*)"}], 
@@ -1690,8 +1717,9 @@ Cell[BoxData[
      "]"}]}], ";"}]}]], "Input",
  CellChangeTimes->{{4.0055420697191067`*^9, 4.005542164153324*^9}, {
   4.0055423272972097`*^9, 4.005542343082245*^9}, {4.005542444711336*^9, 
-  4.0055424610789337`*^9}},
- CellLabel->"In[54]:=",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
+  4.0055424610789337`*^9}, {4.005544204635571*^9, 4.005544205165345*^9}, {
+  4.0055442790547733`*^9, 4.005544289039749*^9}},
+ CellLabel->"In[69]:=",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
 
 Cell[CellGroupData[{
 
@@ -2091,6 +2119,146 @@ s4HUUp8/uzAVD6WcCnFCqhe1+DqJGfyUAJU059ZoE378X0QaZrA=
  CellChangeTimes->{4.005542360654903*^9, 4.0055424318774977`*^9, 
   4.005542508998149*^9},
  CellLabel->"Out[63]=",ExpressionUUID->"429202b3-5787-4b09-aa3b-a6f8eb40c3a9"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["\<\
+Back to loss calculation, now that we have the data, we need to get the \
+absorption coefficient k, so we need to implement eq . (2) - (9)\
+\>", "Subsubsection",
+ CellChangeTimes->{{4.005544066638239*^9, 4.005544090576928*^9}, {
+  4.005544121984585*^9, 
+  4.0055441262344513`*^9}},ExpressionUUID->"43f96558-c006-477c-a1c2-\
+74121433c8a1"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Equation", " ", "6"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"resonanceFrequency", "[", "row_", "]"}], ":=", 
+     "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"row", "[", "\"\<Wavenumber\>\"", "]"}], "+", 
+      RowBox[{
+       RowBox[{"row", "[", "\"\<PressureShift\>\"", "]"}], "*", "pAtm"}]}]}], 
+    ";"}], "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "7"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"lorentzWidth", "[", "row_", "]"}], ":=", 
+     RowBox[{"Module", "[", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"{", 
+        RowBox[{
+        "q", ",", " ", "gammaAir", ",", " ", "gammaSelf", ",", " ", "n"}], 
+        "}"}], ",", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"q", "=", 
+         RowBox[{"gasMixingRatios", "[", 
+          RowBox[{"row", "[", "\"\<Molecule\>\"", "]"}], "]"}]}], ";", "\n", 
+        "       ", 
+        RowBox[{"gammaAir", "=", 
+         RowBox[{"row", "[", "\"\<GammaAir\>\"", "]"}]}], ";", "\n", 
+        "       ", 
+        RowBox[{"gammaSelf", "=", 
+         RowBox[{"row", "[", "\"\<GammaSelf\>\"", "]"}]}], ";", "\n", 
+        "       ", 
+        RowBox[{"n", "=", 
+         RowBox[{"row", "[", "\"\<TempExponent\>\"", "]"}]}], ";", 
+        "\[IndentingNewLine]", 
+        RowBox[{
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"1", "-", "q"}], ")"}], "*", "gammaAir"}], "+", 
+           RowBox[{"q", "*", "gammaSelf"}]}], ")"}], "*", "pAtm", "*", 
+         RowBox[{
+          RowBox[{"(", 
+           RowBox[{"Tref", "/", "Tsys"}], ")"}], "^", "n"}]}]}]}], 
+      "\[IndentingNewLine]", "]"}]}], ";"}], "\[IndentingNewLine]", 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "8"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"lineShapeVVW", "[", 
+      RowBox[{"f_", ",", "fc_", ",", "alpha_"}], "]"}], ":=", " ", 
+     RowBox[{"(*", 
+      RowBox[{
+       RowBox[{"fc", " ", "from", " ", 
+        RowBox[{"(", "6", ")"}]}], ",", " ", 
+       RowBox[{"alpha", " ", "from", " ", 
+        RowBox[{"(", "7", ")"}]}]}], "*)"}], "\[IndentingNewLine]", 
+     RowBox[{
+      RowBox[{"(", 
+       RowBox[{"100", "*", "cSI", "*", 
+        RowBox[{"alpha", "/", "Pi"}]}], ")"}], "*", 
+      RowBox[{"(", 
+       RowBox[{"f", "/", "fc"}], ")"}], "*", "\[IndentingNewLine]", 
+      RowBox[{"(", 
+       RowBox[{
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"f", "-", "fc"}], ")"}], "^", "2"}], "+", 
+           RowBox[{"alpha", "^", "2"}]}], ")"}]}], "+", 
+        RowBox[{"1", "/", 
+         RowBox[{"(", 
+          RowBox[{
+           RowBox[{
+            RowBox[{"(", 
+             RowBox[{"f", "+", "fc"}], ")"}], "^", "2"}], "+", 
+           RowBox[{"alpha", "^", "2"}]}], ")"}]}]}], ")"}]}]}], ";"}], 
+   "\[IndentingNewLine]", "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "9"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"lineShapeG", "[", 
+     RowBox[{"f_", ",", "fc_", ",", "alpha_", ",", "T_"}], "]"}], ":=", 
+    "\[IndentingNewLine]", 
+    RowBox[{"(*", 
+     RowBox[{"Equation", " ", "5"}], "*)"}], "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"absorptionCrossSection", "[", 
+      RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+      "..."}]}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{
+     RowBox[{"Equations", " ", "3"}], "\[Dash]", "4"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"individualAbsorption", "[", 
+     RowBox[{"f_", ",", "line_", ",", "T_", ",", "p_", ",", "q_"}], "]"}], ":=",
+     "..."}], "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Equation", " ", "2"}], "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"absorptionCoefficient", "[", 
+     RowBox[{
+     "f_", ",", "lines_", ",", "T_", ",", "p_", ",", "gasMixingRatios_"}], 
+     "]"}], ":=", 
+    RowBox[{"Total", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"individualAbsorption", "[", 
+        RowBox[{"f", ",", "#", ",", "T", ",", "p", ",", "..."}], "]"}], "&"}],
+       "/@", "lines"}], "]"}]}]}]}]], "Input",
+ CellChangeTimes->{{4.005544143695044*^9, 4.005544166336059*^9}, {
+  4.0055443571498833`*^9, 4.005544362603324*^9}, {4.0055454739696407`*^9, 
+  4.005545579892784*^9}, {4.005545616609995*^9, 4.005545624290362*^9}, {
+  4.00554668139106*^9, 4.00554668426928*^9}, {4.005546823173153*^9, 
+  4.005546873376623*^9}, {4.005547000452134*^9, 4.005547001506901*^9}, {
+  4.005547039637557*^9, 4.005547091820588*^9}, {4.0055471234796677`*^9, 
+  4.0055471468759747`*^9}},ExpressionUUID->"870c102c-2b7d-4496-9a40-\
+a681d45bd1d2"]
+}, Open  ]]
 }, Open  ]]
 }, Open  ]]
 },
@@ -2111,34 +2279,41 @@ CellTagsIndex->{}
 *)
 (*NotebookFileOutline
 Notebook[{
-Cell[400, 13, 542, 10, 70, "Input",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
 Cell[CellGroupData[{
-Cell[967, 27, 528, 8, 53, "Subsection",ExpressionUUID->"60250b0c-b02b-431d-8e38-c239eb2026fa"],
+Cell[422, 15, 3520, 83, 499, "Input",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
+Cell[3945, 100, 202, 3, 33, "Output",ExpressionUUID->"a5be5d4d-cd9f-47a6-a440-4dcf28250681"]
+}, Open  ]],
 Cell[CellGroupData[{
-Cell[1520, 39, 2273, 55, 294, "Input",ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-7e767fc3c5e7"],
-Cell[3796, 96, 210, 5, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
+Cell[4184, 108, 528, 8, 53, "Subsection",ExpressionUUID->"60250b0c-b02b-431d-8e38-c239eb2026fa"],
+Cell[CellGroupData[{
+Cell[4737, 120, 2322, 56, 294, "Input",ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-7e767fc3c5e7"],
+Cell[7062, 178, 210, 5, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[4055, 107, 244, 6, 53, "Subsection",ExpressionUUID->"dbd07173-4830-4478-abf1-307f1a6c3bbf"],
-Cell[4302, 115, 2241, 56, 356, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"]
+Cell[7321, 189, 193, 4, 66, "Section",ExpressionUUID->"dbd07173-4830-4478-abf1-307f1a6c3bbf"],
+Cell[7517, 195, 226, 4, 29, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"],
+Cell[CellGroupData[{
+Cell[7768, 203, 264, 4, 53, "Subsection",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
+Cell[8035, 209, 699, 17, 70, "Input",ExpressionUUID->"9954e9f7-7af7-4b0f-89d4-9baf19167505"],
+Cell[8737, 228, 228, 6, 29, "Input",ExpressionUUID->"18812e79-60fb-45f4-8b86-cf5d00d95b36"],
+Cell[8968, 236, 4020, 102, 315, "Input",ExpressionUUID->"04576b5a-3276-4d62-bc79-4fa32d4ff538"],
+Cell[CellGroupData[{
+Cell[13013, 342, 804, 20, 172, "Input",ExpressionUUID->"8b396024-4261-4b77-9e43-e5fa405cf0f0"],
+Cell[13820, 364, 177, 2, 33, "Output",ExpressionUUID->"9cfb57e8-619b-43b6-a058-3d30e4c3667d"],
+Cell[14000, 368, 320, 6, 33, "Output",ExpressionUUID->"8441888a-1c27-412c-8faf-fd5e9d35ce24"],
+Cell[14323, 376, 241, 4, 33, "Output",ExpressionUUID->"d5f948ed-990f-4a5d-87ac-397dfee5c644"],
+Cell[14567, 382, 67707, 1307, 177, "Output",ExpressionUUID->"f5df8ffd-5c28-401d-965f-16cfcc41c0df"]
+}, Open  ]],
+Cell[82289, 1692, 1172, 29, 49, "Input",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
+Cell[CellGroupData[{
+Cell[83486, 1725, 1179, 27, 233, "Input",ExpressionUUID->"d79786ed-602b-487b-b84c-31cca0fa9b6a"],
+Cell[84668, 1754, 18222, 366, 243, "Output",ExpressionUUID->"429202b3-5787-4b09-aa3b-a6f8eb40c3a9"]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[6580, 176, 264, 4, 53, "Subsection",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
-Cell[6847, 182, 699, 17, 70, "Input",ExpressionUUID->"9954e9f7-7af7-4b0f-89d4-9baf19167505"],
-Cell[7549, 201, 228, 6, 29, "Input",ExpressionUUID->"18812e79-60fb-45f4-8b86-cf5d00d95b36"],
-Cell[7780, 209, 4020, 102, 315, "Input",ExpressionUUID->"04576b5a-3276-4d62-bc79-4fa32d4ff538"],
-Cell[CellGroupData[{
-Cell[11825, 315, 804, 20, 172, "Input",ExpressionUUID->"8b396024-4261-4b77-9e43-e5fa405cf0f0"],
-Cell[12632, 337, 177, 2, 33, "Output",ExpressionUUID->"9cfb57e8-619b-43b6-a058-3d30e4c3667d"],
-Cell[12812, 341, 320, 6, 33, "Output",ExpressionUUID->"8441888a-1c27-412c-8faf-fd5e9d35ce24"],
-Cell[13135, 349, 241, 4, 33, "Output",ExpressionUUID->"d5f948ed-990f-4a5d-87ac-397dfee5c644"],
-Cell[13379, 355, 67707, 1307, 177, "Output",ExpressionUUID->"f5df8ffd-5c28-401d-965f-16cfcc41c0df"]
-}, Open  ]],
-Cell[81101, 1665, 1077, 28, 49, "Input",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
-Cell[CellGroupData[{
-Cell[82203, 1697, 1179, 27, 233, "Input",ExpressionUUID->"d79786ed-602b-487b-b84c-31cca0fa9b6a"],
-Cell[83385, 1726, 18222, 366, 243, "Output",ExpressionUUID->"429202b3-5787-4b09-aa3b-a6f8eb40c3a9"]
+Cell[102927, 2125, 348, 7, 43, "Subsubsection",ExpressionUUID->"43f96558-c006-477c-a1c2-74121433c8a1"],
+Cell[103278, 2134, 4909, 125, 580, "Input",ExpressionUUID->"870c102c-2b7d-4496-9a40-a681d45bd1d2"]
+}, Open  ]]
 }, Open  ]]
 }, Open  ]]
 }
