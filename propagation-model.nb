@@ -3,10 +3,10 @@
 NotebookFileLineBreakTest
 NotebookFileLineBreakTest
 NotebookDataPosition[         0,          0]
-NotebookDataLength[     10882,        287]
-NotebookOptionsPosition[      9293,        248]
-NotebookOutlinePosition[      9687,        264]
-CellTagsIndexPosition[      9644,        261]
+NotebookDataLength[    103974,       2146]
+NotebookOptionsPosition[    101635,       2096]
+NotebookOutlinePosition[    102029,       2112]
+CellTagsIndexPosition[    101986,       2109]
 WindowFrame->Normal*)
 
 (* Beginning of Notebook Content *)
@@ -25,13 +25,14 @@ f3ad7dd85b7f"],
 
 Cell[CellGroupData[{
 
-Cell["The Path Loss formulas:", "Subsection",
+Cell["The Path Loss formulas eq. (10)-(13):", "Subsection",
  CellChangeTimes->{{4.0054733277246847`*^9, 4.005473375799302*^9}, {
   4.00547357976362*^9, 4.005473647914878*^9}, {4.0054736893950243`*^9, 
   4.0054737067310247`*^9}, {4.005473757345599*^9, 4.005473801692193*^9}, {
   4.00547403222698*^9, 4.0054742016799*^9}, {4.0054750582772627`*^9, 
-  4.005475093719269*^9}, {4.005475128893681*^9, 
-  4.005475130648284*^9}},ExpressionUUID->"60250b0c-b02b-431d-8e38-\
+  4.005475093719269*^9}, {4.005475128893681*^9, 4.005475130648284*^9}, {
+  4.005478470549909*^9, 
+  4.0054784800643873`*^9}},ExpressionUUID->"60250b0c-b02b-431d-8e38-\
 c239eb2026fa"],
 
 Cell[CellGroupData[{
@@ -168,81 +169,1928 @@ Cell[BoxData[
  CellChangeTimes->{{4.0054747161149683`*^9, 4.005474792133559*^9}, {
   4.00547502451169*^9, 
   4.005475026157275*^9}},ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-\
-cb16786a9c3a"],
+cb16786a9c3a"]
+}, Open  ]],
+
+Cell[CellGroupData[{
+
+Cell["Import the HITRAN data", "Subsection",
+ CellChangeTimes->{{4.00547810999305*^9, 4.005478134284439*^9}, {
+  4.005478285512128*^9, 4.005478319255541*^9}, {4.005478422633925*^9, 
+  4.005478437987836*^9}},ExpressionUUID->"71c72c55-8b8d-43b9-b95e-\
+b4c6e0321fc9"],
+
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{"file", "=", 
+   RowBox[{"FileNameJoin", "[", 
+    RowBox[{"{", 
+     RowBox[{
+      RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"\<data\>\"", 
+      ",", "\"\<line-by-line.par\>\""}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"lines", "=", 
+   RowBox[{"Import", "[", 
+    RowBox[{"file", ",", "\"\<Lines\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"Tally", "[", 
+  RowBox[{"StringLength", "/@", "lines"}], "]"}]}], "Input",
+ CellChangeTimes->{{4.00547810999305*^9, 4.005478134284439*^9}, {
+   4.005478285512128*^9, 4.005478319255541*^9}, 
+   4.005478422633925*^9},ExpressionUUID->"9954e9f7-7af7-4b0f-89d4-\
+9baf19167505"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"{", 
+   RowBox[{"160", ",", "150"}], "}"}], "}"}]], "Input",
+ CellChangeTimes->{{4.005478512723775*^9, 
+  4.0054785168655453`*^9}},ExpressionUUID->"18812e79-60fb-45f4-8b86-\
+cf5d00d95b36"],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+   "Convert", " ", "HITRAN", " ", "scientific", " ", "notation", " ", "to", " ",
+     "Mathematica", " ", "notation"}], "*)"}], 
+  RowBox[{
+   RowBox[{
+    RowBox[{
+     RowBox[{"parseNumber", "[", "s_", "]"}], ":=", 
+     RowBox[{"ToExpression", "[", 
+      RowBox[{"StringReplace", "[", 
+       RowBox[{
+        RowBox[{"StringTrim", "[", "s", "]"}], ",", 
+        RowBox[{
+         RowBox[{
+         "RegularExpression", "[", "\"\<([0-9.])[EeDd]([+-]?[0-9]+)\>\"", 
+          "]"}], "->", "\"\<$1*^$2\>\""}]}], "]"}], "]"}]}], ";"}], 
+   "\[IndentingNewLine]", 
+   RowBox[{"(*", 
+    RowBox[{"Extract", " ", "the", " ", "fields", " ", "we", " ", "need"}], 
+    "*)"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"parseLine", "[", "line_", "]"}], ":=", 
+     RowBox[{"<|", "\[IndentingNewLine]", 
+      RowBox[{
+       RowBox[{"\"\<Molecule\>\"", "->", 
+        RowBox[{"ToExpression", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"1", ",", "2"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<Isotopologue\>\"", "->", 
+        RowBox[{"ToExpression", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", "3", "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<Wavenumber\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"4", ",", "15"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<Intensity\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"16", ",", "25"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<EinsteinA\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"26", ",", "35"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<GammaAir\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"36", ",", "40"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<GammaSelf\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"41", ",", "45"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<LowerEnergy\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"46", ",", "55"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<TempExponent\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"56", ",", "59"}], "}"}]}], "]"}], "]"}]}], ",", 
+       "\[IndentingNewLine]", 
+       RowBox[{"\"\<PressureShift\>\"", "->", 
+        RowBox[{"parseNumber", "[", 
+         RowBox[{"StringTake", "[", 
+          RowBox[{"line", ",", 
+           RowBox[{"{", 
+            RowBox[{"60", ",", "67"}], "}"}]}], "]"}], "]"}]}]}], "|>"}]}], 
+    ";"}], "\[IndentingNewLine]", 
+   RowBox[{
+    RowBox[{"data", "=", 
+     RowBox[{"parseLine", "/@", "lines"}]}], ";"}]}]}]], "Input",
+ CellChangeTimes->{{4.005478519226343*^9, 4.0054785192264233`*^9}, {
+  4.005541423545972*^9, 4.005541455007423*^9}, {4.005541803689028*^9, 
+  4.005541805101534*^9}, {4.0055418597162237`*^9, 4.0055418801541758`*^9}},
+ CellLabel->"In[46]:=",ExpressionUUID->"04576b5a-3276-4d62-bc79-4fa32d4ff538"],
 
 Cell[CellGroupData[{
 
 Cell[BoxData[
  RowBox[{
   RowBox[{"(*", 
-   RowBox[{"Import", " ", "the", " ", "HITRAN", " ", "file"}], "*)"}], 
+   RowBox[{"Validate", " ", "data"}], "*)"}], "\[IndentingNewLine]", 
+  RowBox[{
+   RowBox[{"Length", "[", "data", "]"}], "\[IndentingNewLine]", "\n", 
+   RowBox[{"Counts", "[", 
+    RowBox[{"data", "[", 
+     RowBox[{"[", 
+      RowBox[{"All", ",", "\"\<Molecule\>\""}], "]"}], "]"}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"MinMax", "[", 
+    RowBox[{"data", "[", 
+     RowBox[{"[", 
+      RowBox[{"All", ",", "\"\<Wavenumber\>\""}], "]"}], "]"}], "]"}], 
+   "\[IndentingNewLine]", "\n", 
+   RowBox[{"Dataset", "[", 
+    RowBox[{"Take", "[", 
+     RowBox[{"data", ",", "5"}], "]"}], "]"}]}]}]], "Input",
+ CellChangeTimes->{{4.005541832900835*^9, 4.005541840523106*^9}},
+ CellLabel->"In[49]:=",ExpressionUUID->"8b396024-4261-4b77-9e43-e5fa405cf0f0"],
+
+Cell[BoxData["150"], "Output",
+ CellChangeTimes->{{4.0055418417754383`*^9, 4.005541885507556*^9}},
+ CellLabel->"Out[49]=",ExpressionUUID->"9cfb57e8-619b-43b6-a058-3d30e4c3667d"],
+
+Cell[BoxData[
+ RowBox[{"\[LeftAssociation]", 
+  RowBox[{
+   RowBox[{"7", "\[Rule]", "14"}], ",", 
+   RowBox[{"1", "\[Rule]", "136"}]}], "\[RightAssociation]"}]], "Output",
+ CellChangeTimes->{{4.0055418417754383`*^9, 4.0055418855085697`*^9}},
+ CellLabel->"Out[50]=",ExpressionUUID->"8441888a-1c27-412c-8faf-fd5e9d35ce24"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3.96108524`", ",", "33.278215`"}], "}"}]], "Output",
+ CellChangeTimes->{{4.0055418417754383`*^9, 4.0055418855094748`*^9}},
+ CellLabel->"Out[51]=",ExpressionUUID->"d5f948ed-990f-4a5d-87ac-397dfee5c644"],
+
+Cell[BoxData[
+ TagBox[
+  TagBox[
+   DynamicModuleBox[{TypeSystem`NestedGrid`PackagePrivate`$state$$ = <|
+    "InitialData" -> {<|
+       "Molecule" -> 7, "Isotopologue" -> 1, "Wavenumber" -> 3.96108524, 
+        "Intensity" -> 1.*^-25, "EinsteinA" -> 4.48*^-9, "GammaAir" -> 0.057, 
+        "GammaSelf" -> 0.057, "LowerEnergy" -> 0., "TempExponent" -> 0.97, 
+        "PressureShift" -> 0.|>, <|
+       "Molecule" -> 7, "Isotopologue" -> 1, "Wavenumber" -> 3.97072335, 
+        "Intensity" -> 5.209*^-29, "EinsteinA" -> 4.514*^-9, "GammaAir" -> 
+        0.057, "GammaSelf" -> 0.057, "LowerEnergy" -> 1556.3514, 
+        "TempExponent" -> 0.97, "PressureShift" -> 0.|>, <|
+       "Molecule" -> 1, "Isotopologue" -> 1, "Wavenumber" -> 4.002634, 
+        "Intensity" -> 1.421*^-26, "EinsteinA" -> 1.465*^-6, "GammaAir" -> 
+        0.0995, "GammaSelf" -> 0.434, "LowerEnergy" -> 1739.4837, 
+        "TempExponent" -> 0.74, "PressureShift" -> 0.00342|>, <|
+       "Molecule" -> 1, "Isotopologue" -> 1, "Wavenumber" -> 4.020885, 
+        "Intensity" -> 3.59*^-30, "EinsteinA" -> 1.729*^-6, "GammaAir" -> 
+        0.0764, "GammaSelf" -> 0.371, "LowerEnergy" -> 3864.9661, 
+        "TempExponent" -> 0.65, "PressureShift" -> 0.00136|>, <|
+       "Molecule" -> 1, "Isotopologue" -> 1, "Wavenumber" -> 4.330046, 
+        "Intensity" -> 6.083*^-30, "EinsteinA" -> 3.944*^-7, "GammaAir" -> 
+        0.0459, "GammaSelf" -> 0.315, "LowerEnergy" -> 3526.6275, 
+        "TempExponent" -> 0.56, "PressureShift" -> -0.0062|>}, 
+     "AllowEmbedding" -> True, "InitialShape" -> 
+     TypeSystem`PackageScope`HeaderShape[<|{All, "Molecule"} -> 
+        1, {All, "Isotopologue"} -> 1, {All, "Wavenumber"} -> 
+        1, {All, "Intensity"} -> 1, {All, "EinsteinA"} -> 
+        1, {All, "GammaAir"} -> 1, {All, "GammaSelf"} -> 
+        1, {All, "LowerEnergy"} -> 1, {All, "TempExponent"} -> 
+        1, {All, "PressureShift"} -> 1|>, 
+       TypeSystem`PackageScope`Limited[
+        TypeSystem`PackageScope`ColumnShape[
+         TypeSystem`PackageScope`Limited[
+          
+          TypeSystem`PackageScope`RowShape[<|
+           "Molecule" -> TypeSystem`PackageScope`AtomShape[34], 
+            "Isotopologue" -> TypeSystem`PackageScope`AtomShape[34], 
+            "Wavenumber" -> TypeSystem`PackageScope`AtomShape[60], 
+            "Intensity" -> TypeSystem`PackageScope`AtomShape[60], "EinsteinA" -> 
+            TypeSystem`PackageScope`AtomShape[60], "GammaAir" -> 
+            TypeSystem`PackageScope`AtomShape[60], "GammaSelf" -> 
+            TypeSystem`PackageScope`AtomShape[60], "LowerEnergy" -> 
+            TypeSystem`PackageScope`AtomShape[60], "TempExponent" -> 
+            TypeSystem`PackageScope`AtomShape[60], "PressureShift" -> 
+            TypeSystem`PackageScope`AtomShape[60]|>], 
+          DirectedInfinity[1], 10, {All}]], 5, 
+        DirectedInfinity[1], {}]], "InitialType" -> TypeSystem`Vector[
+       TypeSystem`Struct[{
+        "Molecule", "Isotopologue", "Wavenumber", "Intensity", "EinsteinA", 
+         "GammaAir", "GammaSelf", "LowerEnergy", "TempExponent", 
+         "PressureShift"}, {
+         TypeSystem`Atom[Integer], 
+         TypeSystem`Atom[Integer], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real]}], 5], "Meta" -> <||>, "RowTarget" -> 20, 
+     "ColumnTarget" -> 10, "Shape" -> 
+     TypeSystem`PackageScope`HeaderShape[<|{All, "Molecule"} -> 
+        1, {All, "Isotopologue"} -> 1, {All, "Wavenumber"} -> 
+        1, {All, "Intensity"} -> 1, {All, "EinsteinA"} -> 
+        1, {All, "GammaAir"} -> 1, {All, "GammaSelf"} -> 
+        1, {All, "LowerEnergy"} -> 1, {All, "TempExponent"} -> 
+        1, {All, "PressureShift"} -> 1|>, 
+       TypeSystem`PackageScope`Limited[
+        TypeSystem`PackageScope`ColumnShape[
+         TypeSystem`PackageScope`Limited[
+          
+          TypeSystem`PackageScope`RowShape[<|
+           "Molecule" -> TypeSystem`PackageScope`AtomShape[34], 
+            "Isotopologue" -> TypeSystem`PackageScope`AtomShape[34], 
+            "Wavenumber" -> TypeSystem`PackageScope`AtomShape[60], 
+            "Intensity" -> TypeSystem`PackageScope`AtomShape[60], "EinsteinA" -> 
+            TypeSystem`PackageScope`AtomShape[60], "GammaAir" -> 
+            TypeSystem`PackageScope`AtomShape[60], "GammaSelf" -> 
+            TypeSystem`PackageScope`AtomShape[60], "LowerEnergy" -> 
+            TypeSystem`PackageScope`AtomShape[60], "TempExponent" -> 
+            TypeSystem`PackageScope`AtomShape[60], "PressureShift" -> 
+            TypeSystem`PackageScope`AtomShape[60]|>], 
+          DirectedInfinity[1], 10, {All}]], 5, 
+        DirectedInfinity[1], {}]], "Type" -> TypeSystem`Vector[
+       TypeSystem`Struct[{
+        "Molecule", "Isotopologue", "Wavenumber", "Intensity", "EinsteinA", 
+         "GammaAir", "GammaSelf", "LowerEnergy", "TempExponent", 
+         "PressureShift"}, {
+         TypeSystem`Atom[Integer], 
+         TypeSystem`Atom[Integer], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real], 
+         TypeSystem`Atom[Real]}], 5], "Path" -> {}, "DisplayedRowCount" -> 5, 
+     "DisplayedColumnCount" -> 10, "DataRowCount" -> 5, "DataColumnCount" -> 
+     10, "SortPaths" -> {}, "SortDirections" -> {}, "HiddenItemsMap" -> Null, 
+     "UpdateType" -> 1|>, TypeSystem`NestedGrid`PackagePrivate`$outputID$$, 
+    TypeSystem`NestedGrid`PackagePrivate`$path$$ = {}, 
+    TypeSystem`NestedGrid`PackagePrivate`$vPos$$ = 1, 
+    TypeSystem`NestedGrid`PackagePrivate`$hPos$$ = 1, 
+    TypeSystem`NestedGrid`PackagePrivate`$grid$$ = 
+    DynamicModule[{
+     TypeSystem`NestedGrid`PackagePrivate`renderedGrid = Deploy[
+        Style[
+         Grid[{{
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["Molecule", 
+                  Style[
+                  "Molecule", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "Molecule"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "Molecule"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["Isotopologue", 
+                  Style[
+                  "Isotopologue", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "Isotopologue"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "Isotopologue"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["Wavenumber", 
+                  Style[
+                  "Wavenumber", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "Wavenumber"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "Wavenumber"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["Intensity", 
+                  Style[
+                  "Intensity", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "Intensity"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "Intensity"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["EinsteinA", 
+                  Style[
+                  "EinsteinA", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "EinsteinA"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "EinsteinA"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["GammaAir", 
+                  Style[
+                  "GammaAir", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "GammaAir"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "GammaAir"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["GammaSelf", 
+                  Style[
+                  "GammaSelf", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "GammaSelf"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "GammaSelf"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["LowerEnergy", 
+                  Style[
+                  "LowerEnergy", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "LowerEnergy"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "LowerEnergy"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["TempExponent", 
+                  Style[
+                  "TempExponent", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "TempExponent"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "TempExponent"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}], 
+            Item[
+             Pane[
+              Annotation[
+               EventHandler[
+                MouseAppearance[
+                 Mouseover["PressureShift", 
+                  Style[
+                  "PressureShift", FontColor -> 
+                   RGBColor[
+                    0.2749633796890805, 0.536987306253161, 
+                    0.791992189065661]]], "LinkHand"], {"MouseClicked", 1} :> 
+                If[
+                  TypeSystem`NestedGrid`PackagePrivate`checkInteractivity[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                  TypeSystem`NestedGrid`PackagePrivate`updateState[
+                  TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                   TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][{
+                   All, "PressureShift"}, 1]]], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{
+                All, "PressureShift"}, "ColumnHeader", True], "Mouse"], 
+              ImageSize -> {{1, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], Background -> 
+             RGBColor[
+              0.9500473017990948, 0.9500473017990948, 0.9500473017990948], 
+             Alignment -> {Left, Baseline}]}, {
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["7"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["Molecule"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["Isotopologue"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["3.96109"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["Wavenumber"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0000000000000000000000001"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["Intensity"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00000000448"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["EinsteinA"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.057"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["GammaAir"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.057"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["GammaSelf"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["LowerEnergy"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.97"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["TempExponent"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{1, 
+                 Key["PressureShift"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["7"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["Molecule"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["Isotopologue"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["3.97072"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["Wavenumber"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00000000000000000000000000005209"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["Intensity"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.000000004514"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["EinsteinA"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.057"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["GammaAir"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.057"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["GammaSelf"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1556.35"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["LowerEnergy"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.97"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["TempExponent"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{2, 
+                 Key["PressureShift"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["Molecule"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["Isotopologue"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["4.00263"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["Wavenumber"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00000000000000000000000001421"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["Intensity"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.000001465"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["EinsteinA"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0995"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["GammaAir"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.434"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["GammaSelf"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1739.48"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["LowerEnergy"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.74"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["TempExponent"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00342"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{3, 
+                 Key["PressureShift"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["Molecule"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["Isotopologue"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["4.02088"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["Wavenumber"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00000000000000000000000000000359"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["Intensity"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.000001729"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["EinsteinA"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0764"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["GammaAir"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.371"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["GammaSelf"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["3864.97"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["LowerEnergy"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.65"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["TempExponent"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.00136"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{4, 
+                 Key["PressureShift"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}, {
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["Molecule"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["1"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["Isotopologue"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{34, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["4.33005"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["Wavenumber"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.000000000000000000000000000006083"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["Intensity"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0000003944"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["EinsteinA"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.0459"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["GammaAir"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.315"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["GammaSelf"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["3526.63"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["LowerEnergy"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["0.56"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["TempExponent"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}], 
+            Item[
+             Pane[
+              Annotation[
+               RawBoxes["-0.0062"], 
+               TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][{5, 
+                 Key["PressureShift"]}, "Item", False], "Mouse"], 
+              ImageSize -> {{60, Full}, Automatic}, 
+              ImageMargins -> {{5, 3}, {4, 5}}], 
+             ItemSize -> {Full, Automatic}]}}, 
+          BaseStyle -> {
+           ContextMenu -> 
+            Dynamic[TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger; 
+              Which[TypeSystem`NestedGrid`PackagePrivate`$lastOutputID =!= 
+                TypeSystem`NestedGrid`PackagePrivate`localHold[
+                 TypeSystem`NestedGrid`PackagePrivate`$outputID$$], {}, 
+                TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger === 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenuTrigger, 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenu, True, 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenuTrigger = 
+                 TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger; 
+                TypeSystem`NestedGrid`PackagePrivate`$lastContextMenu = 
+                 Block[{
+                   TypeSystem`NestedGrid`PackagePrivate`$globalScrollPos = {
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$}}, 
+                   
+                   With[{TypeSystem`NestedGrid`PackagePrivate`lastPath$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPathType, 
+                    TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`$\
+lastPathIsLeafHeader, TypeSystem`NestedGrid`PackagePrivate`headerHidden$ = And[
+                    MatchQ[TypeSystem`NestedGrid`PackagePrivate`$lastPathType, 
+                    Alternatives["RowHeader", "ColumnHeader"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`headerHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$]], 
+                    TypeSystem`NestedGrid`PackagePrivate`allHidden$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`allHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`anyHidden$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`anyHiddenQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ = 
+                    TypeSystem`NestedGrid`PackagePrivate`columnSortDirection[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$[
+                    "SortPaths"], 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$[
+                    "SortDirections"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`haveData$ = Not[
+                    FailureQ[
+                    TypeSystem`NestedGrid`PackagePrivate`datasetInitialData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$]]], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$ = Not[
+                    FreeQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, Keys]]}, 
+                    Join[{
+                    If[
+                    Or[
+                    Not[TypeSystem`NestedGrid`PackagePrivate`haveData$], 
+                    Not[TypeSystem`NestedGrid`PackagePrivate`anyHidden$], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$], 
+                    Nothing, 
+                    MenuItem[
+                    "Show " <> 
+                    Which[TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "Item", "", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "RowHeader", "Row", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "ColumnHeader", "Column", True, ""], 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateHiddenItems[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "remove"]], MenuEvaluator -> Automatic]], 
+                    If[
+                    Or[
+                    Not[TypeSystem`NestedGrid`PackagePrivate`haveData$], 
+                    TypeSystem`NestedGrid`PackagePrivate`pathEmptyQ[
+                    TypeSystem`NestedGrid`PackagePrivate`$lastPath, 
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$], 
+                    TypeSystem`NestedGrid`PackagePrivate`isKeyDummy$, 
+                    And[
+                    TypeSystem`NestedGrid`PackagePrivate`allHidden$, 
+                    TypeSystem`NestedGrid`PackagePrivate`headerHidden$]], 
+                    Nothing, 
+                    MenuItem[
+                    "Hide " <> 
+                    Which[TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "Item", "", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "RowHeader", "Row", 
+                    TypeSystem`NestedGrid`PackagePrivate`lastPathType$ == 
+                    "ColumnHeader", "Column", True, ""], 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateHiddenItems[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, "add"]], 
+                    MenuEvaluator -> Automatic]], Delimiter}, 
+                    If[
+                    And[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MatchQ[TypeSystem`NestedGrid`PackagePrivate`lastPathType$, 
+                    Alternatives["ColumnHeader", "KeyDummy"]], 
+                    TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$, 
+                    Not[TypeSystem`NestedGrid`PackagePrivate`allHidden$]], {
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    "Ascending", 
+                    MenuItem["Sort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "Ascending"]], MenuEvaluator -> Automatic], Nothing], 
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    "Descending", 
+                    MenuItem["Reverse Sort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, 
+                    "Descending"]], MenuEvaluator -> Automatic], Nothing], 
+                    If[
+                    TypeSystem`NestedGrid`PackagePrivate`sortDirection$ =!= 
+                    None, 
+                    MenuItem["Unsort", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`updateSort[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`localHold[
+                    TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+                    TypeSystem`NestedGrid`PackagePrivate`lastPath$, None]], 
+                    MenuEvaluator -> Automatic], Nothing], Delimiter}, {}], {
+                    MenuItem["Copy Position to Clipboard", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                    TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                    MenuEvaluator -> Automatic], 
+                    If[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MenuItem["Copy Data to Clipboard", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`copyClip]], 
+                    MenuEvaluator -> Automatic], Nothing], Delimiter, 
+                    MenuItem["Paste Position in New Cell", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentPosition[
+                    TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                    MenuEvaluator -> Automatic], 
+                    If[TypeSystem`NestedGrid`PackagePrivate`haveData$, 
+                    MenuItem["Paste Data in New Cell", 
+                    KernelExecute[
+                    TypeSystem`NestedGrid`PackagePrivate`toCurrentData[
+                    TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+                    TypeSystem`NestedGrid`PackagePrivate`cellPaste]], 
+                    MenuEvaluator -> Automatic], Nothing]}]]]]], FontFamily -> 
+            "Source Sans Pro", FontSize -> 14, FontWeight -> Plain}, Dividers -> 
+          All, FrameStyle -> 
+          RGBColor[0.749003690406716, 0.749003690406716, 0.749003690406716], 
+          Spacings -> {0, 0}, Alignment -> Left, 
+          BaseStyle -> {
+           FontFamily -> "Source Sans Pro", FontSize -> 14, FontWeight -> 
+            Plain}], LineBreakWithin -> False, ContextMenu -> {}, NumberMarks -> 
+         False, ShowAutoStyles -> False]], 
+      TypeSystem`NestedGrid`PackagePrivate`initialQ = True}, 
+     Dynamic[
+      TypeSystem`NestedGrid`PackagePrivate`setupViewPath[
+      TypeSystem`NestedGrid`PackagePrivate`$path$$, If[
+         Not[TypeSystem`NestedGrid`PackagePrivate`initialQ], 
+         Module[{
+          TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = $Failed, 
+           TypeSystem`NestedGrid`PackagePrivate`tmpData$ = 
+           TypeSystem`NestedGrid`PackagePrivate`datasetData[
+            TypeSystem`NestedGrid`PackagePrivate`$state$$]}, 
+          TypeSystem`NestedGrid`PackagePrivate`tmpGrid$ = If[
+             FailureQ[TypeSystem`NestedGrid`PackagePrivate`tmpData$], 
+             TypeSystem`NestedGrid`PackagePrivate`renderedGrid, 
+             TypeSystem`NestedGrid`PackagePrivate`renderGrid[
+             TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+              TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+              TypeSystem`NestedGrid`PackagePrivate`localHold[
+              TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+             TypeSystem`NestedGrid`PackagePrivate`tmpData$]]; If[
+            Not[
+             FailureQ[TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]], 
+            TypeSystem`NestedGrid`PackagePrivate`renderedGrid = 
+            TypeSystem`NestedGrid`PackagePrivate`tmpGrid$]; Null]]; 
+       TypeSystem`NestedGrid`PackagePrivate`initialQ = False; 
+       TypeSystem`NestedGrid`PackagePrivate`$vPos$$; 
+       TypeSystem`NestedGrid`PackagePrivate`$hPos$$; If[
+         FailureQ[TypeSystem`NestedGrid`PackagePrivate`renderedGrid], 
+         TypeSystem`SparseGrid[
+          TypeSystem`H["(data no longer present)"]], 
+         TypeSystem`NestedGrid`PackagePrivate`renderedGrid]], 
+      TrackedSymbols :> {
+       TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$hPos$$}], 
+     DynamicModuleValues :> {}], 
+    TypeSystem`NestedGrid`PackagePrivate`$topBar$$ = Dynamic[
+     TypeSystem`NestedGrid`PackagePrivate`makeFramedBar[
+      TypeSystem`PackageScope`SubViewPathbar[
+      TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+       TypeSystem`NestedGrid`PackagePrivate`updateState[
+       TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$path$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$vPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$hPos$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$grid$$, 
+        TypeSystem`NestedGrid`PackagePrivate`localHold[
+        TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]]], 
+     TrackedSymbols :> {TypeSystem`NestedGrid`PackagePrivate`$path$$}], 
+    TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$ = Dynamic[
+     Replace[
+      Replace[
+      TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$, {
+       TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][Null, 
+          Blank[]] -> "", TypeSystem`NestedGrid`PackagePrivate`$SliceMarker[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]][
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`path$, 
+           Blank[]], 
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`pathType$, 
+           Blank[]], 
+          Pattern[TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$, 
+           Blank[]]] :> (
+         Increment[TypeSystem`NestedGrid`PackagePrivate`$contextMenuTrigger]; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPath = 
+          TypeSystem`NestedGrid`PackagePrivate`path$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPathType = 
+          TypeSystem`NestedGrid`PackagePrivate`pathType$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastPathIsLeafHeader = 
+          TypeSystem`NestedGrid`PackagePrivate`isLeafHeader$; 
+         TypeSystem`NestedGrid`PackagePrivate`$lastOutputID = 
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+           TypeSystem`NestedGrid`PackagePrivate`$outputID$$]; 
+         TypeSystem`NestedGrid`PackagePrivate`makePathTrail[
+          TypeSystem`NestedGrid`PackagePrivate`path$, 
+           TypeSystem`NestedGrid`PackagePrivate`makePathElements]), Null :> 
+        Spacer[10], Blank[] :> Spacer[10]}], 
+      Pattern[TypeSystem`NestedGrid`PackagePrivate`bar, 
+        Except[
+         Alternatives[
+          Blank[Spacer], ""]]] :> 
+      TypeSystem`NestedGrid`PackagePrivate`makeFramedPathbar[
+       TypeSystem`NestedGrid`PackagePrivate`bar]], 
+     TrackedSymbols :> {
+      TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$}], 
+    TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$ = Null}, 
+    DynamicWrapperBox[
+     DynamicBox[ToBoxes[
+       Dataset`DatasetContent[
+       2, "Path" -> Hold[TypeSystem`NestedGrid`PackagePrivate`$path$$], 
+        "Grid" -> Hold[TypeSystem`NestedGrid`PackagePrivate`$grid$$], "State" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$state$$], "VPos" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$vPos$$], "HPos" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$hPos$$], "TopBar" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$topBar$$], "BottomBar" -> 
+        Hold[TypeSystem`NestedGrid`PackagePrivate`$bottomBar$$], "OutputID" -> 
+        Hold[
+          TypeSystem`NestedGrid`PackagePrivate`localHold[
+          TypeSystem`NestedGrid`PackagePrivate`$outputID$$]]], StandardForm],
+      ImageSizeCache->{998.434, {77.42755126953125, 83.15948486328125}},
+      TrackedSymbols:>{
+       TypeSystem`NestedGrid`PackagePrivate`$state$$, 
+        TypeSystem`NestedGrid`PackagePrivate`$grid$$}], 
+     TypeSystem`NestedGrid`PackagePrivate`mouseAnnotation$$ = 
+     MouseAnnotation[],
+     ImageSizeCache->{998.434, {77.42755126953125, 83.15948486328125}}],
+    BaseStyle->{
+     LineBreakWithin -> False, 
+      LightDarkAutoColorRules -> <|"MarkedColors" -> True|>},
+    DynamicModuleValues:>{},
+    Initialization:>(TypeSystem`NestedGrid`PackagePrivate`$outputID$$ = 
+     CreateUUID[]),
+    UnsavedVariables:>{TypeSystem`NestedGrid`PackagePrivate`$outputID$$}],
+   Deploy,
+   DefaultBaseStyle->"Deploy"],
+  Dataset`InterpretDataset[1],
+  Editable->False,
+  SelectWithContents->True,
+  Selectable->False]], "Output",
+ CellChangeTimes->{{4.0055418417754383`*^9, 4.005541885527381*^9}},
+ CellLabel->"Out[52]=",ExpressionUUID->"f5df8ffd-5c28-401d-965f-16cfcc41c0df"]
+}, Open  ]],
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{
+    RowBox[{
+     RowBox[{"Let", "'"}], "s", " ", "use", " ", "frequency", " ", "in", " ", 
+     "GHz", " ", "instead", " ", "of", " ", "wavenumber"}], ",", " ", 
+    RowBox[{
+     RowBox[{"we", " ", "use", " ", "f"}], " ", "=", " ", 
+     RowBox[{"c", " ", "x", " ", "n"}]}]}], " ", "*)"}], 
   "\[IndentingNewLine]", 
   RowBox[{
+   RowBox[{"data", "=", 
+    RowBox[{"Map", "[", 
+     RowBox[{
+      RowBox[{
+       RowBox[{"Append", "[", 
+        RowBox[{"#", ",", 
+         RowBox[{"\"\<FrequencyGHz\>\"", "->", 
+          RowBox[{
+           RowBox[{"#", "[", "\"\<Wavenumber\>\"", "]"}], "*", "c", "*", 
+           RowBox[{"10", "^", 
+            RowBox[{"(", 
+             RowBox[{"-", "7"}], ")"}]}]}]}]}], "]"}], "&"}], ",", "data"}], 
+     "]"}]}], ";"}]}]], "Input",
+ CellChangeTimes->{{4.0055420697191067`*^9, 4.005542164153324*^9}, {
+  4.0055423272972097`*^9, 4.005542343082245*^9}, {4.005542444711336*^9, 
+  4.0055424610789337`*^9}},
+ CellLabel->"In[54]:=",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
+
+Cell[CellGroupData[{
+
+Cell[BoxData[
+ RowBox[{
+  RowBox[{"(*", 
+   RowBox[{"Plot", " ", "spectral", " ", "efficiency"}], "*)"}], 
+  "\[IndentingNewLine]", 
+  RowBox[{"ListPlot", "[", "\[IndentingNewLine]", 
    RowBox[{
-    RowBox[{"file", "=", 
-     RowBox[{"FileNameJoin", "[", 
+    RowBox[{"Table", "[", "\[IndentingNewLine]", 
+     RowBox[{
       RowBox[{"{", 
        RowBox[{
-        RowBox[{"NotebookDirectory", "[", "]"}], ",", "\"\<data\>\"", 
-        ",", "\"\<line-by-line.par\>\""}], "}"}], "]"}]}], ";"}], "\[IndentingNewLine]", 
-   RowBox[{
-    RowBox[{"lines", "=", 
-     RowBox[{"Import", "[", 
-      RowBox[{"file", ",", "\"\<Lines\>\""}], "]"}]}], ";"}], "\[IndentingNewLine]", 
-   RowBox[{"Tally", "[", 
-    RowBox[{"StringLength", "/@", "lines"}], "]"}]}]}]], "Input",
- CellChangeTimes->{{4.00547810999305*^9, 4.005478134284439*^9}, {
-  4.005478285512128*^9, 4.005478319255541*^9}},
- CellLabel->"In[21]:=",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
+        RowBox[{"row", "[", "\"\<FrequencyGHz\>\"", "]"}], ",", 
+        RowBox[{"row", "[", "\"\<Intensity\>\"", "]"}]}], "}"}], ",", 
+      "\[IndentingNewLine]", 
+      RowBox[{"{", 
+       RowBox[{"row", ",", "data"}], "}"}]}], "\[IndentingNewLine]", "]"}], ",",
+     "\[IndentingNewLine]", 
+    RowBox[{"Frame", "->", "True"}], ",", "\[IndentingNewLine]", 
+    RowBox[{"FrameLabel", "->", 
+     RowBox[{"{", 
+      RowBox[{"\"\<Frequency (GHz)\>\"", ",", "\"\<Line intensity\>\""}], 
+      "}"}]}], ",", "\[IndentingNewLine]", 
+    RowBox[{"PlotRange", "->", "All"}], ",", "\[IndentingNewLine]", 
+    RowBox[{
+    "PlotLabel", "->", "\"\<HITRAN spectral transitions: H2O and O2\>\""}]}], 
+   "\[IndentingNewLine]", "]"}]}]], "Input",
+ CellChangeTimes->{{4.005542359096615*^9, 4.005542426175673*^9}},
+ CellLabel->"In[63]:=",ExpressionUUID->"d79786ed-602b-487b-b84c-31cca0fa9b6a"],
 
 Cell[BoxData[
- TemplateBox[{
-  "NotebookDirectory", "nosv", 
-   "\"The notebook \\!\\(\\*TemplateBox[Association[RuleDelayed[\\\"obj\\\", \
-NotebookObject[\\\"230a7ad8-6a58-4581-9764-c77ab8d69668\\\", \
-\\\"cb24849c-d424-41ae-99df-5584f7ffc5f6\\\"]], Rule[\\\"label\\\", \
-\\\"\\\\\\\"path_loss.nb\\\\\\\"\\\"]], \
-\\\"NotebookObjectUUIDsUnsaved\\\"]\\) is not saved.\"", 2, 21, 10, 
-   25919656393542112659, "Local"},
-  "MessageTemplate",
-  BaseStyle->"MSG"]], "Message",
- CellChangeTimes->{4.005478320148631*^9},
- CellLabel->
-  "During evaluation of \
-In[21]:=",ExpressionUUID->"e2995583-f2fd-4377-b107-44d6c26fe664"],
-
-Cell[BoxData[
- TemplateBox[{
-  "Import", "chtype", 
-   "\"First argument \\!\\(\\*RowBox[{\\\"FileNameJoin\\\", \\\"[\\\", \
-RowBox[{\\\"{\\\", RowBox[{\\\"$Failed\\\", \\\",\\\", \\\"\\\\\\\"data\\\\\\\
-\"\\\", \\\",\\\", \\\"\\\\\\\"line-by-line.par\\\\\\\"\\\"}], \\\"}\\\"}], \
-\\\"]\\\"}]\\) is not a valid file, directory or URL specification.\"", 2, 22,
-    11, 25919656393542112659, "Local"},
-  "MessageTemplate",
-  BaseStyle->"MSG"]], "Message",
- CellChangeTimes->{4.005478320174102*^9},
- CellLabel->
-  "During evaluation of \
-In[21]:=",ExpressionUUID->"064a8fbd-c511-4c5b-b072-ee9dfba86b69"],
-
-Cell[BoxData[
- TemplateBox[{
-  "Tally", "listrp", 
-   "\"List, SparseArray object or structured array expected at position \
-\\!\\(\\*RowBox[{\\\"1\\\"}]\\) in \\!\\(\\*RowBox[{\\\"Tally\\\", \\\"[\\\", \
-\\\"$Failed\\\", \\\"]\\\"}]\\).\"", 2, 23, 12, 25919656393542112659, "Local"},
-  "MessageTemplate",
-  BaseStyle->"MSG"]], "Message",
- CellChangeTimes->{4.0054783201871653`*^9},
- CellLabel->
-  "During evaluation of \
-In[21]:=",ExpressionUUID->"ac94876e-3687-426b-bfeb-b3c8e8334889"],
-
-Cell[BoxData[
- RowBox[{"Tally", "[", "$Failed", "]"}]], "Output",
- CellChangeTimes->{4.00547832019621*^9},
- CellLabel->"Out[23]=",ExpressionUUID->"8515a59d-e5b3-4345-b11d-5943c5466de2"]
+ GraphicsBox[{{}, 
+   InterpretationBox[{
+     TagBox[
+      TagBox[
+       {RGBColor[0.24, 0.6, 0.8], PointSize[0.009166666666666668], 
+        AbsoluteThickness[2], PointBox[CompressedData["
+1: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
+         "]]},
+       Annotation[#, "Charting`Private`Tag#1"]& ],
+      {"WolframDynamicHighlight", <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>}], 
+     StyleBox[
+      DynamicBox[(Charting`HighlightActionBox["DynamicHighlight", {}, 
+        Slot["HighlightElements"], 
+        Slot["LayoutOptions"], 
+        Slot["Meta"], 
+        Charting`HighlightActionFunction["DynamicHighlight", {{
+           Annotation[{
+             Directive[
+              PointSize[0.009166666666666668], 
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2]], 
+             Point[CompressedData["
+1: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
+              "]]}, "Charting`Private`Tag#1"]}}, <|
+         "HighlightElements" -> <|
+           "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+          "LayoutOptions" -> <|
+           "PanelPlotLayout" -> <||>, 
+            "PlotRange" -> {{100.43981806084692`, 997.6557872702472}, {
+              0, 5.236*^-20}}, "Frame" -> {{True, True}, {True, True}}, 
+            "AxesOrigin" -> {100.43981806084692`, 0}, 
+            "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+            "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+            "DefaultStyle" -> {
+              Directive[
+               PointSize[0.009166666666666668], 
+               RGBColor[0.24, 0.6, 0.8], 
+               AbsoluteThickness[2]]}, 
+            "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+                (Identity[#]& )[
+                 Part[#, 1]], 
+                (Identity[#]& )[
+                 Part[#, 2]]}& ), 
+              "ScalingFunctions" -> {{Identity, Identity}, {
+                Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+            False|>, 
+          "Meta" -> <|
+           "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+            ListPlot, "GroupHighlight" -> False|>|>]]& )[<|
+        "HighlightElements" -> <|
+          "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+         "LayoutOptions" -> <|
+          "PanelPlotLayout" -> <||>, 
+           "PlotRange" -> {{100.43981806084692`, 997.6557872702472}, {
+             0, 5.236*^-20}}, "Frame" -> {{True, True}, {True, True}}, 
+           "AxesOrigin" -> {100.43981806084692`, 0}, 
+           "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+           "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), 
+           "DefaultStyle" -> {
+             Directive[
+              PointSize[0.009166666666666668], 
+              RGBColor[0.24, 0.6, 0.8], 
+              AbsoluteThickness[2]]}, 
+           "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+               (Identity[#]& )[
+                Part[#, 1]], 
+               (Identity[#]& )[
+                Part[#, 2]]}& ), 
+             "ScalingFunctions" -> {{Identity, Identity}, {
+               Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> 
+           False|>, 
+         "Meta" -> <|
+          "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+           ListPlot, "GroupHighlight" -> False|>|>],
+       ImageSizeCache->{{4.503599627370496*^15, -4.503599627370496*^15}, {
+        4.503599627370496*^15, -4.503599627370496*^15}}],
+      Selectable->False]},
+    Annotation[{{
+       Annotation[{
+         Directive[
+          PointSize[0.009166666666666668], 
+          RGBColor[0.24, 0.6, 0.8], 
+          AbsoluteThickness[2]], 
+         Point[CompressedData["
+1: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
+          "]]}, "Charting`Private`Tag#1"]}}, <|
+     "HighlightElements" -> <|
+       "Label" -> {"XYLabel"}, "Ball" -> {"IndicatedBall"}|>, 
+      "LayoutOptions" -> <|
+       "PanelPlotLayout" -> <||>, 
+        "PlotRange" -> {{100.43981806084692`, 997.6557872702472}, {
+          0, 5.236*^-20}}, "Frame" -> {{True, True}, {True, True}}, 
+        "AxesOrigin" -> {100.43981806084692`, 0}, 
+        "ImageSize" -> {360, 360/GoldenRatio}, "Axes" -> {True, True}, 
+        "LabelStyle" -> {}, "AspectRatio" -> GoldenRatio^(-1), "DefaultStyle" -> {
+          Directive[
+           PointSize[0.009166666666666668], 
+           RGBColor[0.24, 0.6, 0.8], 
+           AbsoluteThickness[2]]}, 
+        "HighlightLabelingFunctions" -> <|"CoordinatesToolOptions" -> ({
+            (Identity[#]& )[
+             Part[#, 1]], 
+            (Identity[#]& )[
+             Part[#, 2]]}& ), 
+          "ScalingFunctions" -> {{Identity, Identity}, {
+            Identity, Identity}}|>, "Primitives" -> {}, "GCFlag" -> False|>, 
+      "Meta" -> <|
+       "DefaultHighlight" -> {"Dynamic", None}, "Index" -> {}, "Function" -> 
+        ListPlot, "GroupHighlight" -> False|>|>, 
+     "DynamicHighlight"]], {{}, {}}},
+  AspectRatio->NCache[GoldenRatio^(-1), 0.6180339887498948],
+  Axes->{True, True},
+  AxesLabel->{None, None},
+  AxesOrigin->{100.43981806084692`, 0},
+  DefaultBaseStyle->{"PlotGraphics", "Graphics"},
+  DisplayFunction->Identity,
+  Frame->{{True, True}, {True, True}},
+  FrameLabel->{{
+     FormBox[
+      TagBox["\"Line intensity\"", HoldForm], TraditionalForm], None}, {
+     FormBox[
+      TagBox["\"Frequency (GHz)\"", HoldForm], TraditionalForm], None}},
+  FrameTicks->{{Automatic, Automatic}, {Automatic, Automatic}},
+  GridLines->{None, None},
+  GridLinesStyle->Directive[
+    GrayLevel[0.5, 0.4]],
+  Method->{
+   "AxisPadding" -> Scaled[0.02], "DefaultBoundaryStyle" -> Automatic, 
+    "DefaultGraphicsInteraction" -> {
+     "Version" -> 1.2, "TrackMousePosition" -> {True, False}, 
+      "Effects" -> {
+       "Highlight" -> {"ratio" -> 2}, "HighlightPoint" -> {"ratio" -> 2}, 
+        "Droplines" -> {
+         "freeformCursorMode" -> True, 
+          "placement" -> {"x" -> "All", "y" -> "None"}}}}, "DefaultMeshStyle" -> 
+    AbsolutePointSize[6], "DefaultPlotStyle" -> {
+      Directive[
+       RGBColor[0.24, 0.6, 0.8], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.95, 0.627, 0.1425], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.455, 0.7, 0.21], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.922526, 0.385626, 0.209179], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.578, 0.51, 0.85], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.772079, 0.431554, 0.102387], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0., 0.6, 0.6], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.36, 0.684], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.56, 0.7, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.54, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.585, 0.5976, 0.9], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.9, 0.45, 0.45], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.7632186717367254, 0.8174402144034898, 0.], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.8554632469481959, 0.24885384718327969`, 0.8334053873948551], 
+       AbsoluteThickness[2]], 
+      Directive[
+       RGBColor[0.032972823413648836`, 0.7396719749139476, 0.534700104525218], 
+       AbsoluteThickness[2]]}, "DomainPadding" -> Scaled[0.02], 
+    "PointSizeFunction" -> "SmallPointSize", "RangePadding" -> Scaled[0.05], 
+    "OptimizePlotMarkers" -> True, "IncludeHighlighting" -> Automatic, 
+    "HighlightStyle" -> Automatic, "OptimizePlotMarkers" -> True, 
+    "IncludeHighlighting" -> "CurrentPoint", "HighlightStyle" -> Automatic, 
+    "OptimizePlotMarkers" -> True, 
+    "CoordinatesToolOptions" -> {"DisplayFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& ), "CopiedValueFunction" -> ({
+        (Identity[#]& )[
+         Part[#, 1]], 
+        (Identity[#]& )[
+         Part[#, 2]]}& )}},
+  PlotInteractivity:>True,
+  PlotLabel->FormBox[
+   "\"HITRAN spectral transitions: H2O and O2\"", TraditionalForm],
+  PlotRange->{{100.43981806084692`, 997.6557872702472}, {0, 5.236*^-20}},
+  PlotRangeClipping->True,
+  PlotRangePadding->{{
+     Scaled[0.02], 
+     Scaled[0.02]}, {
+     Scaled[0.02], 
+     Scaled[0.05]}},
+  Ticks->{Automatic, Automatic}]], "Output",
+ CellChangeTimes->{4.005542360654903*^9, 4.0055424318774977`*^9, 
+  4.005542508998149*^9},
+ CellLabel->"Out[63]=",ExpressionUUID->"429202b3-5787-4b09-aa3b-a6f8eb40c3a9"]
 }, Open  ]]
 }, Open  ]]
 },
@@ -265,21 +2113,32 @@ CellTagsIndex->{}
 Notebook[{
 Cell[400, 13, 542, 10, 70, "Input",ExpressionUUID->"a4ad5ed3-f636-4a4e-ae51-f3ad7dd85b7f"],
 Cell[CellGroupData[{
-Cell[967, 27, 463, 7, 53, "Subsection",ExpressionUUID->"60250b0c-b02b-431d-8e38-c239eb2026fa"],
+Cell[967, 27, 528, 8, 53, "Subsection",ExpressionUUID->"60250b0c-b02b-431d-8e38-c239eb2026fa"],
 Cell[CellGroupData[{
-Cell[1455, 38, 2273, 55, 294, "Input",ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-7e767fc3c5e7"],
-Cell[3731, 95, 210, 5, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
+Cell[1520, 39, 2273, 55, 294, "Input",ExpressionUUID->"81c93f2f-cdb3-47e0-8bb4-7e767fc3c5e7"],
+Cell[3796, 96, 210, 5, 33, "Output",ExpressionUUID->"469f2943-0f26-4fa0-a866-c1b2f3d9c0cd"]
 }, Open  ]]
 }, Open  ]],
 Cell[CellGroupData[{
-Cell[3990, 106, 244, 6, 53, "Subsection",ExpressionUUID->"dbd07173-4830-4478-abf1-307f1a6c3bbf"],
-Cell[4237, 114, 2241, 56, 356, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"],
+Cell[4055, 107, 244, 6, 53, "Subsection",ExpressionUUID->"dbd07173-4830-4478-abf1-307f1a6c3bbf"],
+Cell[4302, 115, 2241, 56, 356, "Input",ExpressionUUID->"4de577d1-46f4-4bbb-bb7f-cb16786a9c3a"]
+}, Open  ]],
 Cell[CellGroupData[{
-Cell[6503, 174, 858, 21, 90, "Input",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
-Cell[7364, 197, 619, 14, 37, "Message",ExpressionUUID->"e2995583-f2fd-4377-b107-44d6c26fe664"],
-Cell[7986, 213, 601, 13, 26, "Message",ExpressionUUID->"064a8fbd-c511-4c5b-b072-ee9dfba86b69"],
-Cell[8590, 228, 487, 11, 26, "Message",ExpressionUUID->"ac94876e-3687-426b-bfeb-b3c8e8334889"],
-Cell[9080, 241, 185, 3, 33, "Output",ExpressionUUID->"8515a59d-e5b3-4345-b11d-5943c5466de2"]
+Cell[6580, 176, 264, 4, 53, "Subsection",ExpressionUUID->"71c72c55-8b8d-43b9-b95e-b4c6e0321fc9"],
+Cell[6847, 182, 699, 17, 70, "Input",ExpressionUUID->"9954e9f7-7af7-4b0f-89d4-9baf19167505"],
+Cell[7549, 201, 228, 6, 29, "Input",ExpressionUUID->"18812e79-60fb-45f4-8b86-cf5d00d95b36"],
+Cell[7780, 209, 4020, 102, 315, "Input",ExpressionUUID->"04576b5a-3276-4d62-bc79-4fa32d4ff538"],
+Cell[CellGroupData[{
+Cell[11825, 315, 804, 20, 172, "Input",ExpressionUUID->"8b396024-4261-4b77-9e43-e5fa405cf0f0"],
+Cell[12632, 337, 177, 2, 33, "Output",ExpressionUUID->"9cfb57e8-619b-43b6-a058-3d30e4c3667d"],
+Cell[12812, 341, 320, 6, 33, "Output",ExpressionUUID->"8441888a-1c27-412c-8faf-fd5e9d35ce24"],
+Cell[13135, 349, 241, 4, 33, "Output",ExpressionUUID->"d5f948ed-990f-4a5d-87ac-397dfee5c644"],
+Cell[13379, 355, 67707, 1307, 177, "Output",ExpressionUUID->"f5df8ffd-5c28-401d-965f-16cfcc41c0df"]
+}, Open  ]],
+Cell[81101, 1665, 1077, 28, 49, "Input",ExpressionUUID->"77a5f799-5f80-4d33-a1b1-615678834623"],
+Cell[CellGroupData[{
+Cell[82203, 1697, 1179, 27, 233, "Input",ExpressionUUID->"d79786ed-602b-487b-b84c-31cca0fa9b6a"],
+Cell[83385, 1726, 18222, 366, 243, "Output",ExpressionUUID->"429202b3-5787-4b09-aa3b-a6f8eb40c3a9"]
 }, Open  ]]
 }, Open  ]]
 }
